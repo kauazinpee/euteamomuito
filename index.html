@@ -1,0 +1,231 @@
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+
+  background: url("https://images.unsplash.com/photo-1518895949257-7621c3c786d7") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* INTRO */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 999;
+  animation: fadeOut 2s ease 4s forwards;
+}
+
+#intro h1 {
+  font-size: 40px;
+  color: #ff4d6d;
+}
+
+#intro p {
+  font-size: 20px;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+h1 {
+  font-size: 40px;
+  margin-top: 20px;
+}
+
+#contador {
+  font-size: 22px;
+  margin: 20px;
+  animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 20px;
+}
+
+.galeria img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.foto-grande {
+  width: 85%;
+  border-radius: 15px;
+  margin: 20px auto;
+  display: block;
+}
+
+.envelope {
+  width: 320px;
+  height: 200px;
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  margin: 50px auto;
+  cursor: pointer;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  box-shadow: 0 0 25px rgba(255, 0, 80, 0.8);
+  animation: pulsar 1.5s infinite;
+}
+
+@keyframes pulsar {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.carta {
+  max-width: 600px;
+  margin: auto;
+  background: rgba(0,0,0,0.85);
+  padding: 25px;
+  border-radius: 15px;
+  display: none;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.coracao {
+  position: fixed;
+  color: red;
+  animation: subir 4s linear infinite;
+}
+
+@keyframes subir {
+  from { bottom: -20px; opacity: 1; }
+  to { bottom: 100%; opacity: 0; }
+}
+</style>
+
+</head>
+<body>
+
+<div id="intro">
+  <h1>Para você, Angélica ❤️</h1>
+  <p>Um pequeno presente cheio de amor...</p>
+</div>
+
+<h1>Para o amor da minha vida ❤️</h1>
+
+<div id="contador"></div>
+
+<div class="galeria">
+  <img src="https://i.imgur.com/KJmdzsu.jpeg">
+  <img src="https://i.imgur.com/C29jDgy.jpeg">
+  <img src="https://i.imgur.com/gcZe4M6.jpeg">
+  <img src="https://i.imgur.com/M3dyeDx.jpeg">
+</div>
+
+<img class="foto-grande" src="https://i.imgur.com/lTSXYWP.jpeg">
+
+<div class="envelope" onclick="abrirCarta()">
+  Clique aqui 💌
+</div>
+
+<div class="carta" id="carta"></div>
+
+<script>
+// CONTADOR PERFEITO
+const inicio = new Date(2025, 9, 5, 0, 0, 0);
+
+function atualizarContador() {
+  const agora = new Date();
+
+  let anos = agora.getFullYear() - inicio.getFullYear();
+  let meses = agora.getMonth() - inicio.getMonth();
+  let dias = agora.getDate() - inicio.getDate();
+
+  if (dias < 0) {
+    meses--;
+    const ultimoMes = new Date(agora.getFullYear(), agora.getMonth(), 0);
+    dias += ultimoMes.getDate();
+  }
+
+  if (meses < 0) {
+    anos--;
+    meses += 12;
+  }
+
+  const diffMs = agora - inicio;
+  const horas = Math.floor((diffMs / (1000*60*60)) % 24);
+  const minutos = Math.floor((diffMs / (1000*60)) % 60);
+  const segundos = Math.floor((diffMs / 1000) % 60);
+
+  document.getElementById("contador").innerHTML =
+    `Estamos juntos há ${anos} anos, ${meses} meses, ${dias} dias, ${horas}h ${minutos}m ${segundos}s ❤️`;
+}
+
+atualizarContador();
+setInterval(atualizarContador, 1000);
+
+// CARTA
+const texto = `amor obrigado por ter vivido todo esse tempo cmg,
+
+saiba q esses foram os meses mais felizes da minha vida.
+
+o presente vai ser mais simples mas oq importa é a intensão né kkk.
+
+mas saiba q eu te amo muito.
+
+e eu vou ir te ver la na outra cidade sim viu
+
+saiba q alem de tudo eu amo vc e sempre vou estar ao seu lado,
+
+meu mundo antes de vc aparecer era escuro e vazio,
+
+agora oq eu sinto é apenas amor e alegria por ter vc ao meu lado ❤️`;
+
+let i = 0;
+
+function abrirCarta() {
+  const carta = document.getElementById("carta");
+  carta.style.display = "block";
+  carta.innerHTML = "";
+  i = 0;
+
+  function escrever() {
+    if (i < texto.length) {
+      carta.innerHTML += texto.charAt(i);
+      i++;
+      setTimeout(escrever, 25);
+    }
+  }
+
+  escrever();
+}
+
+// CORAÇÕES
+setInterval(() => {
+  const coracao = document.createElement("div");
+  coracao.className = "coracao";
+  coracao.style.left = Math.random()*100 + "vw";
+  coracao.innerHTML = "❤️";
+  document.body.appendChild(coracao);
+
+  setTimeout(() => coracao.remove(), 4000);
+}, 400);
+
+</script>
+
+</body>
+</html>
